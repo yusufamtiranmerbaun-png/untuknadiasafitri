@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Sayang kuu 💕</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #fff; overflow-x: hidden; }
+    .font-serif { font-family: 'Instrument Serif', serif; }
+
+    /* Floating Hearts */
+    .hearts-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+    .heart {
+      position: absolute;
+      bottom: -80px;
+      animation: floatHeart linear infinite;
+      opacity: 0;
+    }
+    .heart svg { width: 100%; height: 100%; }
+    @keyframes floatHeart {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+      10% { opacity: 0.8; }
+      50% { opacity: 0.6; }
+      90% { opacity: 0.2; }
+      100% { transform: translateY(-110vh) rotate(720deg) scale(0.3); opacity: 0; }
+    }
+
+    /* Sparkle */
+    .sparkle {
+      position: absolute;
+      width: 4px; height: 4px;
+      background: #fff;
+      border-radius: 50%;
+      animation: sparkleAnim 2s ease-in-out infinite;
+    }
+    @keyframes sparkleAnim {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Glow pulse */
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(244,63,94,0.3), 0 0 60px rgba(244,63,94,0.1); }
+      50% { box-shadow: 0 0 40px rgba(244,63,94,0.6), 0 0 100px rgba(244,63,94,0.2); }
+    }
+    .glow-pulse { animation: glowPulse 3s ease-in-out infinite; }
+
+    /* Fade in up */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-up { opacity: 0; animation: fadeInUp 1s ease forwards; }
+    .delay-1 { animation-delay: 0.3s; }
+    .delay-2 { animation-delay: 0.6s; }
+    .delay-3 { animation-delay: 0.9s; }
+    .delay-4 { animation-delay: 1.2s; }
+    .delay-5 { animation-delay: 1.5s; }
+
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    .animate-float { animation: float 4s ease-in-out infinite; }
+
+    /* Typewriter */
+    @keyframes typewriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    @keyframes blink {
+      0%, 100% { border-color: transparent; }
+      50% { border-color: #f43f5e; }
+    }
+    .typewriter {
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 3px solid #f43f5e;
+      animation: typewriter 3s steps(30) 1s forwards, blink 0.7s step-end infinite;
+      width: 0;
+    }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      z-index: 9999;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Photo tilt */
+    .photo-card {
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .photo-card:hover {
+      transform: rotate(0deg) scale(1.05) !important;
+      box-shadow: 0 25px 60px rgba(244,63,94,0.3);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Love letter */
+    .letter-line {
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.5s ease;
+    }
+    .letter-line.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #f43f5e; border-radius: 3px; }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #f43f5e, #ec4899, #f97316);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Ring animation */
+    @keyframes ringPulse {
+      0% { transform: scale(1); opacity: 0.5; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+    .ring-pulse::before, .ring-pulse::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid #f43f5e;
+      border-radius: 50%;
+      animation: ringPulse 2s ease-out infinite;
+    }
+    .ring-pulse::after { animation-delay: 1s; }
+
+    /* Button shine */
+    @keyframes shine {
+      0% { left: -100%; }
+      100% { left: 200%; }
+    }
+    .btn-shine { position: relative; overflow: hidden; }
+    .btn-shine::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 50%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      animation: shine 3s ease-in-out infinite;
+    }
+
+    /* Stars */
+    .star {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+
+    /* Cake candle */
+    @keyframes flicker {
+      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 1; }
+      25% { transform: scaleY(1.1) scaleX(0.9); opacity: 0.9; }
+      50% { transform: scaleY(0.9) scaleX(1.1); opacity: 1; }
+      75% { transform: scaleY(1.05) scaleX(0.95); opacity: 0.85; }
+    }
+    .candle-flame { animation: flicker 0.5s ease-in-out infinite; }
+
+    /* Music note float */
+    @keyframes musicFloat {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-60px) rotate(20deg); opacity: 0; }
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rose: {
+              primary: '#f43f5e',
+              dark: '#9f1239',
+              light: '#fda4af',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Floating Hearts Background -->
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <!-- Stars Background -->
+  <div id="starsContainer" class="fixed inset-0 pointer-events-none z-0"></div>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section class="relative min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden">
+    <!-- Background glow -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-rose-primary/10 blur-[150px] pointer-events-none"></div>
+
+    <div class="relative z-10 text-center max-w-4xl">
+      <!-- Top label -->
+      <div class="fade-in-up delay-1 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8">
+        <span class="w-2 h-2 bg-rose-primary rounded-full animate-pulse"></span>
+        <span class="text-xs font-medium tracking-widest uppercase text-neutral-300">11 Mei 2026</span>
+      </div>
+
+      <!-- Main title -->
+      <h1 class="fade-in-up delay-2 text-5xl md:text-8xl font-medium tracking-tight leading-[0.95] mb-4">
+        <span class="font-serif italic text-neutral-500">Happy</span>
+        <br>
+        <span class="gradient-text">Birthday</span>
+      </h1>
+
+      <!--NADIA SAFITRI -->
+      <div class="fade-in-up delay-3 mt-4 mb-8">
+        <span class="typewriter text-3xl md:text-6xl font-serif italic text-rose-primary" id="nameTypewriter">Sayangku ❤️</span>
+      </div>
+
+      <!-- Subtitle -->
+      <p class="fade-in-up delay-4 text-lg md:text-xl font-light text-neutral-400 max-w-xl mx-auto leading-relaxed mb-10">
+        Hari ini adalah  milikmu sayang , dan aku bersyukur kamu ada di hidupku. Semoga segala kebahagiaan selalu menghamparimu  ya sayang .
+      </p>
+
+      <!-- Scroll indicator -->
+      <div class="fade-in-up delay-5 animate-float">
+        <div class="flex flex-col items-center gap-2 text-neutral-500">
+          <span class="text-xs tracking-widest uppercase">Scroll ke bawah</span>
+          <i data-lucide="chevron-down" class="w-5 h-5"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COUNTDOWN SECTION ===================== -->
+  <section class="relative py-24 px-6 reveal" id="countdownSection">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="text-xs font-medium tracking-widest uppercase text-rose-primary/70 mb-4 block">silahkan scroll ke bawah sayang </span>
+      <h2 class="text-3xl md:text-5xl font-medium tracking-tight mb-2">
+        <span class="font-serif italic text-neutral-500">hari ini adalah hari
+             </span> Spesialmu ya sayang
+      </h2>
+      <p class="text-neutral-500 mb-12 font-light">11 Mei 2026</p>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+        <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-6 md:p-8 glow-pulse">
+          <span class="text-4xl md:text-6xl font-serif italic gradient-text" id="countDays">---</span>
+          <span class="block text-xs tracking-widest uppercase text-neutral-500 mt-2">Hari</span>
+        </div>
+        <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-6 md:p-8 glow-pulse" style="animation-delay:0.5s">
+          <span class="text-4xl md:text-6xl font-serif italic gradient-text" id="countHours">--</span>
+          <span class="block text-xs tracking-widest uppercase text-neutral-500 mt-2">Jam</span>
+        </div>
+        <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-6 md:p-8 glow-pulse" style="animation-delay:1s">
+          <span class="text-4xl md:text-6xl font-serif italic gradient-text" id="countMinutes">--</span>
+          <span class="block text-xs tracking-widest uppercase text-neutral-500 mt-2">Menit</span>
+        </div>
+        <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-6 md:p-8 glow-pulse" style="animation-delay:1.5s">
+          <span class="text-4xl md:text-6xl font-serif italic gradient-text" id="countSeconds">--</span>
+          <span class="block text-xs tracking-widest uppercase text-neutral-500 mt-2">Detik</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PHOTO GALLERY ===================== -->
+  <section class="relative py-24 px-6 reveal">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-xs font-medium tracking-widest uppercase text-rose-primary/70 mb-4 block">Our Moments</span>
+        <h2 class="text-3xl md:text-5xl font-medium tracking-tight">
+          <span class="font-serif italic text-neutral-500">Momen</span> Berharga Kita
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Photo 1 -->
+        <div class="photo-card rounded-2xl overflow-hidden border border-white/10 bg-white/[0.02]" style="transform: rotate(-2deg);">
+          <div class="aspect-[4/5] overflow-hidden">
+            <!-- GANTI FOTO DI SINI — ubah src nya -->
+            <img src="image.jpg" alt="Moment 1" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+          </div>
+          <div class="p-4">
+            <p class="text-sm text-neutral-400 font-light">foto favorit ku  💫</p>
+          </div>
+        </div>
+
+        <!-- Photo 2 -->
+        <div class="photo-card rounded-2xl overflow-hidden border border-white/10 bg-white/[0.02] md:mt-8" style="transform: rotate(1.5deg);">
+          <div class="aspect-[4/5] overflow-hidden">
+            <img src="image2.jpg" alt="Moment 2" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+          </div>
+          <div class="p-4">
+            <p class="text-sm text-neutral-400 font-light">foto termaniss  🌅</p>
+          </div>
+        </div>
+
+        <!-- Photo 3 -->
+        <div class="photo-card rounded-2xl overflow-hidden border border-white/10 bg-white/[0.02]" style="transform: rotate(-1deg);">
+          <div class="aspect-[4/5] overflow-hidden">
+            <img src="image3.jpg" alt="Moment 3" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+          </div>
+          <div class="p-4">
+            <p class="text-sm text-neutral-400 font-light">foto terbaik yang aku inginkan  🤍</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LOVE LETTER SECTION ===================== -->
+  <section class="relative py-24 px-6 reveal">
+    <div class="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-rose-primary/5 blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-2xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs font-medium tracking-widest uppercase text-rose-primary/70 mb-4 block">Love Letter</span>
+        <h2 class="text-3xl md:text-5xl font-medium tracking-tight">
+          <span class="font-serif italic text-neutral-500">Surat</span> Untuk NADIA SAFITRI
+        </h2>
+      </div>
+
+      <!-- Letter -->
+      <div class="relative bg-white/[0.03] border border-white/10 rounded-3xl p-8 md:p-12 backdrop-blur-sm">
+        <!-- Decorative corner -->
+        <div class="absolute top-4 left-4 text-rose-primary/20">
+          <i data-lucide="heart" class="w-8 h-8"></i>
+        </div>
+
+        <div class="space-y-5 text-neutral-300 font-light leading-relaxed text-base md:text-lg" id="loveLetter">
+          <!-- GANTI ISI SURAT DI SINI BRO -->
+          <p class="letter-line">Dear Sayang nya akuuuu ,</p>
+          <p class="letter-line">Selamat ulang tahun yaa sayang , cinta ku . Di hari spesialmu ini, aku mau bilang terima kasih udah jadi bagian terindah dalam hidup aku.</p>
+          <p class="letter-line">Setiap hari bersama kau aku  terasa seperti hadiah terbaik lah sayangg . Senyummu yang hangat dan, tawamu yang manis, bahkan diam kau  yang bikin tenang — semuanya membuat aku  jatuh cinta lagi dan lagi lohh sayang .</p>
+          <p class="letter-line">Aku gak jago merangkai kata, tapi satu hal yang pasti: kamu adalah alasan aku percaya cinta itu nyata nadd.</p>
+          <p class="letter-line">Di usia barumu ini, aku doakan semua mimpi-mimpimu tercapai ya sayang . Semoga kamu selalu dikelilingi orang-orang yang sayang sama kamu, termasuk aku — yang akan selalu ada di sini.</p>
+          <p class="letter-line">I love you more than words could ever say 💕</p>
+          <p class="letter-line text-right font-serif italic text-rose-primary text-xl mt-6">— Dari yang paling sayang kamu (SOLIHIN AMTIRAN)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REASONS I LOVE YOU ===================== -->
+  <section class="relative py-24 px-6 reveal">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-xs font-medium tracking-widest uppercase text-rose-primary/70 mb-4 block">Reasons</span>
+        <h2 class="text-3xl md:text-5xl font-medium tracking-tight">
+          <span class="font-serif italic text-neutral-500">Alasan</span> Aku Suka Kamu
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- GANTI ALASAN DI SINI -->
+        <div class="group flex items-start gap-4 p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:bg-white/[0.05] transition-colors duration-300">
+          <span class="text-2xl mt-1">🌟</span>
+          <div>
+            <h3 class="text-lg font-medium text-white mb-1">Kamu selalu bikin aku senyum dan ketawa </h3>
+            <p class="text-sm text-neutral-500 font-light">Tanpa usaha apa pun, kamu bisa bikin hariku jadi cerah dan menyenangkan .</p>
+          </div>
+        </div>
+
+        <div class="group flex items-start gap-4 p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:bg-white/[0.05] transition-colors duration-300">
+          <span class="text-2xl mt-1">💫</span>
+          <div>
+            <h3 class="text-lg font-medium text-white mb-1">Kamu kuat dan tangguh</h3>
+            <p class="text-sm text-neutral-500 font-light">Cara kamu menghadapi hidup selalu bikin kagum sihh sayang .</p>
+          </div>
+        </div>
+
+        <div class="group flex items-start gap-4 p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:bg-white/[0.05] transition-colors duration-300">
+          <span class="text-2xl mt-1">🤗</span>
+          <div>
+            <h3 class="text-lg font-medium text-white mb-1">perhatian dan kabarmu  itu home</h3>
+            <p class="text-sm text-neutral-500 font-light">Tempat paling aman dan nyaman di dunia ini.</p>
+          </div>
+        </div>
+
+        <div class="group flex items-start gap-4 p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:bg-white/[0.05] transition-colors duration-300">
+          <span class="text-2xl mt-1">🎵</span>
+          <div>
+            <h3 class="text-lg font-medium text-white mb-1">Tawamu itu melodi asikkk </h3>
+            <p class="text-sm text-neutral-500 font-light">Suara terindah yang pernah aku dengar.</p>
+          </div>
+        </div>
+
+        <div class="group flex items-start gap-4 p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:bg-white/[0.05] transition-colors duration-300">
+          <span class="text-2xl mt-1">💕</span>
+          <div>
+            <h3 class="text-lg font-medium text-white mb-1">Kamu menerima aku apa adanya</h3>
+            <p class="text-sm text-neutral-500 font-light">Tanpa syarat, tanpa pretensi. Murni dan tulus sih menurut ku.</p>
+          </div>
+        </div>
+
+        <div class="group flex items-start gap-4 p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:bg-white/[0.05] transition-colors duration-300">
+          <span class="text-2xl mt-1">✨</span>
+          <div>
+            <h3 class="text-lg font-medium text-white mb-1">Segala hal tentang kamu</h3>
+            <p class="text-sm text-neutral-500 font-light">Aku gak bisa pilih satu. Semua tentang kamu istimewa sayangg .</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BIRTHDAY CAKE + WISH ===================== -->
+  <section class="relative py-24 px-6 reveal" id="cakeSection">
+    <div class="max-w-2xl mx-auto text-center">
+      <span class="text-xs font-medium tracking-widest uppercase text-rose-primary/70 mb-4 block">Make a Wish</span>
+      <h2 class="text-3xl md:text-5xl font-medium tracking-tight mb-12">
+        <span class="font-serif italic text-neutral-500">Tiup</span> Lilinnya sayang!
+      </h2>
+
+      <!-- Cake SVG -->
+      <div class="relative inline-block mb-10 cursor-pointer" id="cakeContainer" onclick="blowCandles()">
+        <svg viewBox="0 0 200 220" width="250" class="animate-float">
+          <!-- Cake base -->
+          <rect x="30" y="130" width="140" height="60" rx="12" fill="#2a1a1a" stroke="#f43f5e" stroke-width="1.5"/>
+          <rect x="25" y="120" width="150" height="20" rx="8" fill="#3d1f1f" stroke="#f43f5e" stroke-width="1"/>
+          <!-- Cake middle -->
+          <rect x="40" y="80" width="120" height="50" rx="10" fill="#1f1a2a" stroke="#ec4899" stroke-width="1.5"/>
+          <rect x="35" y="72" width="130" height="16" rx="8" fill="#2a1a2e" stroke="#ec4899" stroke-width="1"/>
+          <!-- Frosting drips -->
+          <circle cx="50" cy="132" r="5" fill="#f43f5e" opacity="0.6"/>
+          <circle cx="80" cy="135" r="7" fill="#f43f5e" opacity="0.4"/>
+          <circle cx="120" cy="133" r="6" fill="#ec4899" opacity="0.5"/>
+          <circle cx="150" cy="131" r="4" fill="#f43f5e" opacity="0.5"/>
+          <!-- Decorations -->
+          <circle cx="60" cy="155" r="3" fill="#f43f5e" opacity="0.7"/>
+          <circle cx="100" cy="160" r="3" fill="#ec4899" opacity="0.7"/>
+          <circle cx="140" cy="155" r="3" fill="#f43f5e" opacity="0.7"/>
+          <!-- Hearts on cake -->
+          <text x="75" y="112" font-size="14" fill="#f43f5e" opacity="0.8">♥</text>
+          <text x="105" y="112" font-size="14" fill="#ec4899" opacity="0.8">♥</text>
+          <!-- Candles -->
+          <rect x="65" y="45" width="5" height="30" rx="2" fill="#fda4af"/>
+          <rect x="97" y="45" width="5" height="30" rx="2" fill="#fda4af"/>
+          <rect x="130" y="45" width="5" height="30" rx="2" fill="#fda4af"/>
+          <!-- Candle flames -->
+          <g id="flames">
+            <ellipse cx="67.5" cy="40" rx="5" ry="8" fill="#f97316" class="candle-flame" opacity="0.9"/>
+            <ellipse cx="67.5" cy="38" rx="3" ry="5" fill="#fbbf24" class="candle-flame" opacity="0.9"/>
+            <ellipse cx="99.5" cy="40" rx="5" ry="8" fill="#f97316" class="candle-flame" opacity="0.9"/>
+            <ellipse cx="99.5" cy="38" rx="3" ry="5" fill="#fbbf24" class="candle-flame" opacity="0.9"/>
+            <ellipse cx="132.5" cy="40" rx="5" ry="8" fill="#f97316" class="candle-flame" opacity="0.9"/>
+            <ellipse cx="132.5" cy="38" rx="3" ry="5" fill="#fbbf24" class="candle-flame" opacity="0.9"/>
+          </g>
+          <!-- Cake plate -->
+          <ellipse cx="100" cy="192" rx="85" ry="8" fill="none" stroke="#444" stroke-width="1"/>
+        </svg>
+        <p class="text-xs text-neutral-500 mt-2 animate-pulse">👆 Klik kue nya ya sayang</p>
+      </div>
+
+      <!-- Wish message (hidden) -->
+      <div id="wishMessage" class="hidden">
+        <div class="bg-white/[0.03] border border-rose-primary/20 rounded-3xl p-8 md:p-12 backdrop-blur-sm glow-pulse">
+          <span class="text-5xl mb-4 block">🎉</span>
+          <h3 class="text-2xl md:text-4xl font-serif italic gradient-text mb-4">Happy Birthday, Sayang!</h3>
+          <p class="text-neutral-400 font-light leading-relaxed max-w-md mx-auto">
+            Semoga di hari spesialmu ini, semua doa dan harapanmu terkabul ya sayang. Aku akan selalu ada untukmu, hari ini, esok, dan selamanya. 💕
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TIMELINE ===================== -->
+  <section class="relative py-24 px-6 reveal">
+    <div class="max-w-2xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-xs font-medium tracking-widest uppercase text-rose-primary/70 mb-4 block">Our Journey</span>
+        <h2 class="text-3xl md:text-5xl font-medium tracking-tight">
+          <span class="font-serif italic text-neutral-500">Cerita</span> Kita
+        </h2>
+      </div>
+
+      <div class="relative">
+        <!-- Timeline line -->
+        <div class="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-rose-primary/50 via-rose-primary/20 to-transparent"></div>
+
+        <!-- Timeline items — GANTI SESUAI CERITA KALIAN -->
+        <div class="space-y-12">
+          <div class="relative flex items-start gap-6 md:gap-0">
+            <div class="md:w-1/2 md:pr-12 md:text-right">
+              <span class="text-xs tracking-widest uppercase text-rose-primary/60">Pertama Ketemu</span>
+              <h3 class="text-xl font-medium mt-1 mb-2">Hari Pertama</h3>
+              <p class="text-sm text-neutral-500 font-light">Saat pertama kali melihat kau nadd, aku tau ada yang berbeda waktu itu sayang nya kita sempat pisah beberapa tahun aku bersyukur sekarang sayang ada untuk aku .</p>
+            </div>
+            <div class="absolute left-4 md:left-1/2 md:-translate-x-1/2 w-4 h-4 bg-rose-primary rounded-full border-2 border-[#0a0a0a] ring-pulse relative"></div>
+            <div class="md:w-1/2 md:pl-12 hidden md:block"></div>
+          </div>
+
+          <div class="relative flex items-start gap-6 md:gap-0">
+            <div class="md:w-1/2 md:pr-12 hidden md:block"></div>
+            <div class="absolute left-4 md:left-1/2 md:-translate-x-1/2 w-4 h-4 bg-rose-primary rounded-full border-2 border-[#0a0a0a]"></div>
+            <div class="md:w-1/2 md:pl-12">
+              <span class="text-xs tracking-widest uppercase text-rose-primary/60">Jadian</span>
+              <h3 class="text-xl font-medium mt-1 mb-2">Resmi Jadi Kita (6 mei 2026)</h3>
+              <p class="text-sm text-neutral-500 font-light">Hari terbaik dalam hidupku, saat kamu jadi milikku sayang .</p>
+            </div>
+          </div>
+
+          <div class="relative flex items-start gap-6 md:gap-0">
+            <div class="md:w-1/2 md:pr-12 md:text-right">
+              <span class="text-xs tracking-widest uppercase text-rose-primary/60">Sekarang</span>
+              <h3 class="text-xl font-medium mt-1 mb-2">Ulangan Tahunmu 🎂</h3>
+              <p class="text-sm text-neutral-500 font-light">Dan cerita kita masih panjang... sayang  I'll be with you, always.</p>
+            </div>
+            <div class="absolute left-4 md:left-1/2 md:-translate-x-1/2 w-4 h-4 bg-rose-primary rounded-full border-2 border-[#0a0a0a] animate-pulse"></div>
+            <div class="md:w-1/2 md:pl-12 hidden md:block"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER WISH ===================== -->
+  <section class="relative py-32 px-6 reveal">
+    <div class="absolute inset-0 bg-gradient-to-t from-rose-primary/5 to-transparent pointer-events-none"></div>
+    <div class="max-w-3xl mx-auto text-center relative z-10">
+      <div class="text-6xl mb-6">💝</div>
+      <h2 class="text-3xl md:text-5xl font-medium tracking-tight mb-6">
+        <span class="font-serif italic text-neutral-500">Selamat</span>
+        <span class="gradient-text">Ulang Tahun</span>
+      </h2>
+      <p class="text-lg text-neutral-400 font-light leading-relaxed mb-10 max-w-xl mx-auto">
+        Terima kasih sudah jadi orang terbaik di dunia. Aku mencintaimu dan sayang kamu  hari ini, besok, dan selamanya.
+      </p>
+
+      <!-- Wish button -->
+      <button onclick="sendWish()" class="btn-shine inline-flex items-center gap-3 bg-rose-primary hover:bg-rose-primary/90 text-white px-8 py-4 rounded-full text-base font-medium transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(244,63,94,0.4)]">
+        <i data-lucide="heart" class="w-5 h-5"></i>
+        Kirim Cinta
+        <i data-lucide="heart" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Toast -->
+      <div id="wishToast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl px-6 py-4 text-white flex items-center gap-3 z-50 transition-all duration-500 opacity-0 translate-y-4 pointer-events-none">
+        <span class="text-2xl">💖</span>
+        <span class="text-sm font-light">Cinta terkirim! Happy Birthday, Sayang! 🎉</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MUSIC TOGGLE ===================== -->
+  <button onclick="toggleMusic()" id="musicBtn" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-colors duration-300">
+    <i data-lucide="music" class="w-5 h-5 text-white" id="musicIcon"></i>
+  </button>
+
+  <script>
+    // ====== LUCIDE ICONS ======
+    lucide.createIcons();
+
+    // ====== FLOATING HEARTS ======
+    function createHeart() {
+      const container = document.getElementById('heartsContainer');
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+
+      const size = Math.random() * 20 + 10;
+      const left = Math.random() * 100;
+      const duration = Math.random() * 8 + 8;
+      const delay = Math.random() * 5;
+      const hue = Math.random() > 0.5 ? '#f43f5e' : '#ec4899';
+
+      heart.style.left = left + '%';
+      heart.style.width = size + 'px';
+      heart.style.height = size + 'px';
+      heart.style.animationDuration = duration + 's';
+      heart.style.animationDelay = delay + 's';
+
+      heart.innerHTML = `<svg viewBox="0 0 24 24" fill="${hue}"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+
+      container.appendChild(heart);
+
+      setTimeout(() => heart.remove(), (duration + delay) * 1000);
+    }
+
+    setInterval(createHeart, 800);
+
+    // ====== STARS BACKGROUND ======
+    function createStars() {
+      const container = document.getElementById('starsContainer');
+      for (let i = 0; i < 80; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        star.style.width = (Math.random() * 2 + 1) + 'px';
+        star.style.height = star.style.width;
+        container.appendChild(star);
+      }
+    }
+    createStars();
+
+    // ====== COUNTDOWN ======
+function updateCountdown() {
+  // Target: 11 Mei 2026, Jam 12 Malam WIB
+  const target = new Date('2026-05-11T00:00:00+07:00').getTime();
+  const now = new Date().getTime();
+  const diff = target - now;
+
+  if (diff <= 0) {
+    document.getElementById('countDays').textContent = '0';
+    document.getElementById('countHours').textContent = '0';
+    document.getElementById('countMinutes').textContent = '0';
+    document.getElementById('countSeconds').textContent = '0';
+    return;
+  }
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+  document.getElementById('countDays').textContent = days;
+  document.getElementById('countHours').textContent = hours.toString().padStart(2, '0');
+  document.getElementById('countMinutes').textContent = minutes.toString().padStart(2, '0');
+  document.getElementById('countSeconds').textContent = seconds.toString().padStart(2, '0');
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+    // ====== SCROLL REVEAL ======
+    function revealOnScroll() {
+      const reveals = document.querySelectorAll('.reveal');
+      reveals.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        if (elementTop < windowHeight - 100) {
+          el.classList.add('active');
+        }
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    // ====== LOVE LETTER ANIMATION ======
+    function animateLetter() {
+      const lines = document.querySelectorAll('.letter-line');
+      const letterSection = document.getElementById('loveLetter');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            lines.forEach((line, index) => {
+              setTimeout(() => {
+                line.classList.add('visible');
+              }, index * 300);
+            });
+          }
+        });
+      }, { threshold: 0.3 });
+
+      observer.observe(letterSection);
+    }
+    animateLetter();
+
+    // ====== BLOW CANDLES ======
+    let candlesBlown = false;
+    function blowCandles() {
+      if (candlesBlown) return;
+      candlesBlown = true;
+
+      const flames = document.getElementById('flames');
+      flames.style.transition = 'opacity 0.5s';
+      flames.style.opacity = '0';
+      setTimeout(() => flames.style.display = 'none', 500);
+
+      // Show wish
+      setTimeout(() => {
+        document.getElementById('wishMessage').classList.remove('hidden');
+        document.getElementById('wishMessage').style.animation = 'fadeInUp 1s ease forwards';
+        // Remove click hint
+        document.querySelector('#cakeContainer > p').style.display = 'none';
+      }, 600);
+
+      // Confetti!
+      launchConfetti();
+    }
+
+    // ====== CONFETTI ======
+    function launchConfetti() {
+      const colors = ['#f43f5e', '#ec4899', '#f97316', '#fbbf24', '#a855f7', '#3b82f6', '#22c55e', '#fff'];
+
+      for (let i = 0; i < 100; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.classList.add('confetti-piece');
+
+          const size = Math.random() * 10 + 5;
+          confetti.style.left = Math.random() * 100 + 'vw';
+          confetti.style.width = size + 'px';
+          confetti.style.height = (size * Math.random() + 3) + 'px';
+          confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+          confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+
+          document.body.appendChild(confetti);
+          setTimeout(() => confetti.remove(), 5000);
+        }, i * 30);
+      }
+    }
+
+    // ====== SEND WISH (Toast) ======
+    function sendWish() {
+      const toast = document.getElementById('wishToast');
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateX(-50%) translateY(0)';
+      toast.style.pointerEvents = 'auto';
+
+      launchConfetti();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(-50%) translateY(16px)';
+        toast.style.pointerEvents = 'none';
+      }, 4000);
+    }
+
+       // ====== MUSIC TOGGLE & AUTOPLAY ======
+    let musicPlaying = false;
+    const bgMusic = document.getElementById('bgMusic');
+
+    // Fungsi pas klik Layar Pembuka
+    function openGift() {
+      const entry = document.getElementById('entryScreen');
+      entry.classList.add('hidden'); // Hilangkan layar pembuka
+      
+      // Putar musik otomatis
+      bgMusic.volume = 0.3; // Volume 30%, biar pelan & romantis
+      bgMusic.play().then(() => {
+        musicPlaying = true;
+        const icon = document.getElementById('musicIcon');
+        icon.setAttribute('fill', '#f43f5e');
+        icon.setAttribute('stroke', '#f43f5e');
+        lucide.createIcons();
+      }).catch(err => {
+        console.log("Autoplay diblokir, tapi web tetap terbuka.");
+      });
+    }
+
+    // Fungsi tombol musik biasa (pojok kanan bawah)
+    function toggleMusic() {
+      const icon = document.getElementById('musicIcon');
+      
+      if (musicPlaying) {
+        bgMusic.pause();
+        musicPlaying = false;
+        icon.setAttribute('fill', 'none');
+        icon.setAttribute('stroke', '#fff');
+      } else {
+        bgMusic.volume = 0.3;
+        bgMusic.play();
+        musicPlaying = true;
+        icon.setAttribute('fill', '#f43f5e');
+        icon.setAttribute('stroke', '#f43f5e');
+      }
+      lucide.createIcons();
+    }
+  </script>
+<!-- Audio Musik (Taruh sebelum </body>) -->
+<audio id="bgMusic" loop>
+  <!-- GANTI src="lagu.mp3"-->
+  <source src="lagu.mp3" type="audio/mpeg">
+  Browser kamu tidak mendukung audio.
+</audio>
+</body>
+</html>
